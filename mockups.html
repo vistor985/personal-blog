@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人博客网站 — 设计效果图</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: #0f0f0f;
+      color: #e5e7eb;
+      padding: 40px 20px;
+    }
+    h1.gallery-title {
+      text-align: center;
+      font-size: 22px;
+      color: #9ca3af;
+      margin-bottom: 48px;
+      letter-spacing: 0.08em;
+    }
+    .screen-label {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+    }
+    .screen-wrap {
+      margin-bottom: 64px;
+    }
+    /* ── Browser chrome ── */
+    .browser {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      border: 1px solid #2a2a2a;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .browser-bar {
+      background: #1e1e1e;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-red   { background: #ff5f57; }
+    .dot-yellow{ background: #febc2e; }
+    .dot-green { background: #28c840; }
+    .url-bar {
+      flex: 1;
+      background: #2a2a2a;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+    /* ── Page shell ── */
+    .page { background: #0f172a; min-height: 480px; }
+    .page.light { background: #ffffff; color: #111827; }
+
+    /* ── Navbar ── */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .page.light .navbar { border-bottom: 1px solid #e5e7eb; }
+    .logo { font-size: 18px; font-weight: 700; color: #3b82f6; letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; color: #94a3b8; }
+    .page.light .nav-links { color: #6b7280; }
+    .nav-links span.active { color: #3b82f6; font-weight: 600; }
+    .nav-right { display: flex; gap: 10px; align-items: center; }
+    .theme-btn {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: #1e293b; display: flex; align-items: center;
+      justify-content: center; font-size: 16px; cursor: pointer;
+    }
+    .page.light .theme-btn { background: #f3f4f6; }
+
+    /* ═══════════════════════════
+       PAGE 1 — HOMEPAGE
+    ═══════════════════════════ */
+    .hero {
+      padding: 72px 32px 56px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+    .hero-text { flex: 1; }
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(59,130,246,0.15);
+      border: 1px solid rgba(59,130,246,0.3);
+      font-size: 12px;
+      color: #60a5fa;
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #f1f5f9;
+      margin-bottom: 16px;
+    }
+    .hero-title .accent { color: #3b82f6; }
+    .hero-title .accent2 { color: #8b5cf6; }
+    .hero-desc {
+      font-size: 16px;
+      color: #94a3b8;
+      line-height: 1.7;
+      margin-bottom: 28px;
+      max-width: 420px;
+    }
+    .hero-btns { display: flex; gap: 12px; }
+    .btn-primary {
+      padding: 10px 22px;
+      background: #3b82f6;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .btn-secondary {
+      padding: 10px 22px;
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .hero-avatar {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#3b82f6,#8b5cf6);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      box-shadow: 0 0 40px rgba(59,130,246,0.3);
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #f1f5f9;
+      padding: 0 32px;
+      margin-bottom: 20px;
+    }
+    .page.light .section-title { color: #111827; }
+    .cards-row {
+      display: flex;
+      gap: 16px;
+      padding: 0 32px 40px;
+      overflow: hidden;
+    }
+    .card {
+      flex: 1;
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #2d3748;
+      min-width: 0;
+    }
+    .page.light .card { background: #f9fafb; border: 1px solid #e5e7eb; }
+    .card-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(59,130,246,0.15);
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+    .card-tag.purple {
+      background: rgba(139,92,246,0.15);
+      color: #a78bfa;
+    }
+    .card-tag.green {
+      background: rgba(34,197,94,0.15);
+      color: #4ade80;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .page.light .card-title { color: #111827; }
+    .card-desc {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+    .card-meta {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #475569;
+      display: flex;
+      gap: 12px;
+    }
+    .stats-row {
+      display: flex;
+      gap: 24px;
+      padding: 0 32px 32px;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #3b82f6;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* ═══════════════════════════
+       PAGE 2 — BLOG LIST
+    ═══════════════════════════ */
+    .blog-layout {
+      display: flex;
+      gap: 0;
+    }
+    .sidebar {
+      width: 200px;
+      flex-shrink: 0;
+      padding: 24px 20px;
+      border-right: 1px solid #1e293b;
+    }
+    .page.light .sidebar { border-right: 1px solid #e5e7eb; }
+    .sidebar-section { margin-bottom: 28px; }
+    .sidebar-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .sidebar-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+    .sidebar-item.active-item {
+      background: rgba(59,130,246,0.1);
+      color: #60a5fa;
+    }
+    .sidebar-count {
+      background: #1e293b;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      color: #64748b;
+    }
+    .page.light .sidebar-count { background: #f3f4f6; }
+    .blog-main { flex: 1; padding: 24px 28px; }
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 9px 14px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: #475569;
+    }
+    .page.light .search-bar { background: #f9fafb; border-color: #e5e7eb; }
+    .search-icon { font-size: 14px; }
+    .blog-post-item {
+      display: flex;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid #1e293b;
+    }
+    .page.light .blog-post-item { border-bottom: 1px solid #f3f4f6; }
+    .post-thumb {
+      width: 80px; height: 60px;
+      background: linear-gradient(135deg, #1e3a5f, #312e81);
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .post-thumb.t2 { background: linear-gradient(135deg, #1a3a2a, #1a2e4a); }
+    .post-thumb.t3 { background: linear-gradient(135deg, #3b1a2a, #1e1a3b); }
+    .post-info { flex: 1; }
+    .post-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+    }
+    .page.light .post-title { color: #111827; }
+    .post-excerpt { font-size: 13px; color: #64748b; line-height: 1.5; margin-bottom: 8px; }
+    .post-footer { display: flex; gap: 12px; align-items: center; }
+    .tag-pill {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      background: rgba(59,130,246,0.12);
+      color: #60a5fa;
+    }
+    .tag-pill.p { background: rgba(139,92,246,0.12); color: #a78bfa; }
+    .tag-pill.g { background: rgba(34,197,94,0.12); color: #4ade80; }
+    .post-date { font-size: 12px; color: #475569; margin-left: auto; }
+    .pagination {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      padding: 24px 0 8px;
+    }
+    .page-btn {
+      width: 32px; height: 32px;
+      border-radius: 6px;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .page-btn.active-btn { background: #3b82f6; color: #fff; }
+
+    /* ═══════════════════════════
+       PAGE 3 — ARTICLE DETAIL
+    ═══════════════════════════ */
+    .article-layout {
+      display: flex;
+      gap: 0;
+    }
+    .article-main { flex: 1; padding: 32px 36px; max-width: 660px; }
+    .article-toc {
+      width: 200px;
+      flex-shrink: 0;
+      padding: 32px 20px;
+      border-left: 1px solid #1e293b;
+    }
+    .article-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(59,130,246,0.12);
+      color: #60a5fa;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .article-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #f1f5f9;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    .page.light .article-title { color: #111827; }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .page.light .article-meta { border-bottom: 1px solid #e5e7eb; }
+    .article-cover {
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, #1e3a5f 0%, #312e81 50%, #4c1d95 100%);
+      border-radius: 12px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+    .prose p {
+      font-size: 15px;
+      color: #94a3b8;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .page.light .prose p { color: #4b5563; }
+    .prose h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin: 24px 0 12px;
+    }
+    .page.light .prose h2 { color: #111827; }
+    .code-block {
+      background: #0d1117;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 16px 0;
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      border: 1px solid #21262d;
+      overflow: hidden;
+    }
+    .code-kw { color: #ff7b72; }
+    .code-fn { color: #d2a8ff; }
+    .code-str { color: #a5d6ff; }
+    .code-cm { color: #8b949e; }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .toc-item {
+      font-size: 12px;
+      color: #64748b;
+      padding: 5px 8px;
+      border-left: 2px solid #1e293b;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+    .toc-item.active-toc {
+      border-left-color: #3b82f6;
+      color: #60a5fa;
+    }
+    .toc-item.sub { margin-left: 10px; }
+
+    /* ═══════════════════════════
+       PAGE 4 — PROJECTS
+    ═══════════════════════════ */
+    .projects-hero {
+      padding: 48px 32px 36px;
+      text-align: center;
+    }
+    .projects-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #f1f5f9;
+      margin-bottom: 10px;
+    }
+    .page.light .projects-title { color: #111827; }
+    .projects-sub {
+      font-size: 15px;
+      color: #64748b;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 32px;
+      padding: 0 32px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+    }
+    .filter-btn.active-filter {
+      background: #3b82f6;
+      color: #fff;
+      border-color: #3b82f6;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      padding: 0 32px 40px;
+    }
+    .project-card {
+      background: #1e293b;
+      border-radius: 12px;
+      border: 1px solid #2d3748;
+      overflow: hidden;
+    }
+    .page.light .project-card { background: #fff; border: 1px solid #e5e7eb; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+    .project-thumb {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+    .pt1 { background: linear-gradient(135deg, #0f2a4a, #1e3a5f); }
+    .pt2 { background: linear-gradient(135deg, #2d1b4e, #4c1d95); }
+    .pt3 { background: linear-gradient(135deg, #0f2a1e, #064e3b); }
+    .project-body { padding: 16px; }
+    .project-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+    }
+    .page.light .project-name { color: #111827; }
+    .project-desc { font-size: 12px; color: #64748b; line-height: 1.5; margin-bottom: 12px; }
+    .tech-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tech-pill {
+      padding: 2px 8px;
+      background: #0f172a;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .page.light .tech-pill { background: #f3f4f6; color: #4b5563; }
+    .project-links { display: flex; gap: 8px; }
+    .link-btn {
+      flex: 1;
+      padding: 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      text-align: center;
+      background: #0f172a;
+      color: #94a3b8;
+      border: 1px solid #334155;
+    }
+    .page.light .link-btn { background: #f9fafb; border-color: #e5e7eb; color: #4b5563; }
+    .featured-badge {
+      position: relative;
+      top: 0;
+    }
+    .featured-ribbon {
+      background: linear-gradient(90deg,#3b82f6,#8b5cf6);
+      font-size: 10px;
+      color: #fff;
+      padding: 3px 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      display: inline-block;
+    }
+
+    /* ═══════════════════════════
+       PAGE 5 — ABOUT
+    ═══════════════════════════ */
+    .about-layout { padding: 40px 32px; }
+    .about-header {
+      display: flex;
+      gap: 36px;
+      align-items: flex-start;
+      margin-bottom: 48px;
+    }
+    .about-avatar {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#3b82f6,#8b5cf6);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      box-shadow: 0 0 30px rgba(59,130,246,0.25);
+    }
+    .about-info { flex: 1; }
+    .about-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+    }
+    .page.light .about-name { color: #111827; }
+    .about-role {
+      font-size: 14px;
+      color: #3b82f6;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .about-bio { font-size: 14px; color: #64748b; line-height: 1.7; max-width: 480px; }
+    .social-links { display: flex; gap: 10px; margin-top: 16px; }
+    .social-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .page.light .social-btn { background: #f9fafb; border-color: #e5e7eb; color: #4b5563; }
+    .skills-section { margin-bottom: 40px; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 12px;
+    }
+    .skill-card {
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 14px;
+      border: 1px solid #2d3748;
+      text-align: center;
+    }
+    .page.light .skill-card { background: #f9fafb; border-color: #e5e7eb; }
+    .skill-icon { font-size: 24px; margin-bottom: 6px; }
+    .skill-name { font-size: 12px; font-weight: 600; color: #94a3b8; }
+    .skill-bar-bg { background: #0f172a; border-radius: 4px; height: 4px; margin-top: 8px; overflow: hidden; }
+    .page.light .skill-bar-bg { background: #e5e7eb; }
+    .skill-bar { height: 4px; background: linear-gradient(90deg,#3b82f6,#8b5cf6); border-radius: 4px; }
+    .timeline { position: relative; padding-left: 24px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg,#3b82f6,#8b5cf6,transparent);
+    }
+    .tl-item { position: relative; margin-bottom: 24px; }
+    .tl-dot {
+      position: absolute;
+      left: -20px;
+      top: 4px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #3b82f6;
+      border: 2px solid #0f172a;
+    }
+    .page.light .tl-dot { border-color: #fff; }
+    .tl-time { font-size: 11px; color: #3b82f6; font-weight: 700; margin-bottom: 4px; }
+    .tl-title { font-size: 14px; font-weight: 700; color: #f1f5f9; margin-bottom: 2px; }
+    .page.light .tl-title { color: #111827; }
+    .tl-sub { font-size: 12px; color: #64748b; }
+
+    /* Footer */
+    .footer {
+      padding: 16px 32px;
+      border-top: 1px solid #1e293b;
+      text-align: center;
+      font-size: 12px;
+      color: #475569;
+    }
+    .page.light .footer { border-top-color: #e5e7eb; color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <h1 class="gallery-title">个人博客网站 — 页面设计效果图</h1>
+
+  <!-- ============================================================
+       SCREEN 1: HOMEPAGE (Dark Mode)
+  ============================================================ -->
+  <div class="screen-wrap">
+    <div class="screen-label">01 / 首页 — 暗色模式</div>
+    <div class="browser">
+      <div class="browser-bar">
+        <div class="dots">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+        </div>
+        <div class="url-bar">https://myblog.dev</div>
+      </div>
+      <div class="page">
+        <div class="navbar">
+          <div class="logo">./ljm</div>
+          <div class="nav-links">
+            <span class="active">首页</span>
+            <span>关于我</span>
+            <span>博客</span>
+            <span>作品集</span>
+            <span>收藏夹</span>
+            <span>联系我</span>
+          </div>
+          <div class="nav-right">
+            <div class="theme-btn">🌙</div>
+          </div>
+        </div>
+        <div class="hero">
+          <div class="hero-text">
+            <div class="hero-badge">👋 欢迎来到我的博客</div>
+            <div class="hero-title">
+              Hi，我是<br>
+              <span class="accent">全栈开发者</span> &amp;<br>
+              <span class="accent2">技术写作者</span>
+            </div>
+            <div class="hero-desc">热爱构建优雅的产品，记录技术成长。这里有我的项目、文章、收藏与思考。</div>
+            <div class="hero-btns">
+              <div class="btn-primary">查看博客 →</div>
+              <div class="btn-secondary">了解更多</div>
+            </div>
+          </div>
+          <div class="hero-avatar">👨‍💻</div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-item"><div class="stat-num">42</div><div class="stat-label">篇文章</div></div>
+          <div class="stat-item"><div class="stat-num">18</div><div class="stat-label">个项目</div></div>
+          <div class="stat-item"><div class="stat-num">120+</div><div class="stat-label">收藏资源</div></div>
+          <div class="stat-item"><div class="stat-num">3+</div><div class="stat-label">年经验</div></div>
+        </div>
+        <div class="section-title">精选文章</div>
+        <div class="cards-row">
+          <div class="card">
+            <div class="card-tag">前端</div>
+            <div class="card-title">Next.js 14 App Router 实战指南</div>
+            <div class="card-desc">深入解析 Server Components、Streaming 与新的数据获取模式...</div>
+            <div class="card-meta"><span>📅 2026-03-20</span><span>👁 1.2k</span></div>
+          </div>
+          <div class="card">
+            <div class="card-tag purple">数据库</div>
+            <div class="card-title">Prisma + Supabase 零到生产环境</div>
+            <div class="card-desc">从 Schema 设计到 Migration，完整的 PostgreSQL 云端实践...</div>
+            <div class="card-meta"><span>📅 2026-03-10</span><span>👁 876</span></div>
+          </div>
+          <div class="card">
+            <div class="card-tag green">工具</div>
+            <div class="card-title">我的 2026 开发工具链分享</div>
+            <div class="card-desc">终端、编辑器、AI 辅助工具的最新选型与配置经验...</div>
+            <div class="card-meta"><span>📅 2026-02-28</span><span>👁 2.1k</span></div>
+          </div>
+        </div>
+        <div class="footer">© 2026 ljm · 用 Next.js &amp; Vercel 构建 · 京ICP备XXXXXXXX号</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN 2: BLOG LIST (Light Mode)
+  ============================================================ -->
+  <div class="screen-wrap">
+    <div class="screen-label">02 / 博客列表 — 亮色模式</div>
+    <div class="browser">
+      <div class="browser-bar">
+        <div class="dots">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+        </div>
+        <div class="url-bar">https://myblog.dev/blog</div>
+      </div>
+      <div class="page light" style="color:#111827;">
+        <div class="navbar">
+          <div class="logo" style="color:#3b82f6;">./ljm</div>
+          <div class="nav-links">
+            <span>首页</span>
+            <span class="active">博客</span>
+            <span>作品集</span>
+            <span>收藏夹</span>
+            <span>联系我</span>
+          </div>
+          <div class="nav-right">
+            <div class="theme-btn">☀️</div>
+          </div>
+        </div>
+        <div class="blog-layout">
+          <div class="sidebar">
+            <div class="sidebar-section">
+              <div class="sidebar-title">分类</div>
+              <div class="sidebar-item active-item">全部 <span class="sidebar-count" style="background:#dbeafe;color:#3b82f6;">42</span></div>
+              <div class="sidebar-item">前端 <span class="sidebar-count">18</span></div>
+              <div class="sidebar-item">后端 <span class="sidebar-count">9</span></div>
+              <div class="sidebar-item">数据库 <span class="sidebar-count">6</span></div>
+              <div class="sidebar-item">工具 <span class="sidebar-count">5</span></div>
+              <div class="sidebar-item">随笔 <span class="sidebar-count">4</span></div>
+            </div>
+            <div class="sidebar-section">
+              <div class="sidebar-title">热门标签</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <span class="tag-pill">React</span>
+                <span class="tag-pill p">TypeScript</span>
+                <span class="tag-pill g">Node.js</span>
+                <span class="tag-pill">Next.js</span>
+                <span class="tag-pill p">Prisma</span>
+                <span class="tag-pill g">Tailwind</span>
+              </div>
+            </div>
+          </div>
+          <div class="blog-main">
+            <div class="search-bar">
+              <span class="search-icon">🔍</span>
+              <span>搜索文章...</span>
+            </div>
+            <div class="blog-post-item">
+              <div class="post-thumb"></div>
+              <div class="post-info">
+                <div class="post-title" style="color:#111827;">Next.js 14 App Router 实战指南：Server Components 完全解析</div>
+                <div class="post-excerpt">深入解析 React Server Components 的工作原理，以及在 App Router 架构下如何优化数据获取...</div>
+                <div class="post-footer">
+                  <span class="tag-pill">前端</span>
+                  <span class="tag-pill p">Next.js</span>
+                  <span class="post-date">2026-03-20</span>
+                </div>
+              </div>
+            </div>
+            <div class="blog-post-item">
+              <div class="post-thumb t2"></div>
+              <div class="post-info">
+                <div class="post-title" style="color:#111827;">Prisma ORM 与 Supabase 完整实战：从零到部署</div>
+                <div class="post-excerpt">PostgreSQL Schema 设计、Migration 管理，以及 Row Level Security 的生产实践...</div>
+                <div class="post-footer">
+                  <span class="tag-pill p">数据库</span>
+                  <span class="tag-pill g">Prisma</span>
+                  <span class="post-date">2026-03-10</span>
+                </div>
+              </div>
+            </div>
+            <div class="blog-post-item">
+              <div class="post-thumb t3"></div>
+              <div class="post-info">
+                <div class="post-title" style="color:#111827;">2026 年我的开发工具链：终端 · 编辑器 · AI 辅助</div>
+                <div class="post-excerpt">分享我目前正在使用的开发环境配置，包括 Zsh 插件、VS Code 扩展与 AI 编程工具...</div>
+                <div class="post-footer">
+                  <span class="tag-pill g">工具</span>
+                  <span class="tag-pill">效率</span>
+                  <span class="post-date">2026-02-28</span>
+                </div>
+              </div>
+            </div>
+            <div class="pagination">
+              <div class="page-btn">‹</div>
+              <div class="page-btn active-btn">1</div>
+              <div class="page-btn">2</div>
+              <div class="page-btn">3</div>
+              <div class="page-btn">›</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN 3: ARTICLE DETAIL (Dark Mode)
+  ============================================================ -->
+  <div class="screen-wrap">
+    <div class="screen-label">03 / 文章详情 — 暗色模式</div>
+    <div class="browser">
+      <div class="browser-bar">
+        <div class="dots">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+        </div>
+        <div class="url-bar">https://myblog.dev/blog/nextjs-app-router-guide</div>
+      </div>
+      <div class="page">
+        <div class="navbar">
+          <div class="logo">./ljm</div>
+          <div class="nav-links">
+            <span>首页</span>
+            <span class="active">博客</span>
+            <span>作品集</span>
+            <span>收藏夹</span>
+          </div>
+          <div class="nav-right"><div class="theme-btn">🌙</div></div>
+        </div>
+        <div class="article-layout">
+          <div class="article-main">
+            <div class="article-category">📂 前端</div>
+            <div class="article-title">Next.js 14 App Router 实战指南：Server Components 完全解析</div>
+            <div class="article-meta">
+              <span>📅 2026-03-20</span>
+              <span>⏱ 12 分钟</span>
+              <span>👁 1,234 次阅读</span>
+            </div>
+            <div class="article-cover">🚀</div>
+            <div class="prose">
+              <h2>什么是 React Server Components？</h2>
+              <p>Server Components 是 React 18 引入的新范式，允许组件在服务端渲染并将结果流式传输到客户端，无需发送任何 JavaScript...</p>
+              <h2>数据获取新模式</h2>
+              <p>在 App Router 中，每个 Server Component 都可以直接使用 <code style="background:#0d1117;padding:2px 6px;border-radius:4px;color:#a5d6ff;font-family:monospace;">async/await</code> 进行数据获取，不再需要 <code style="background:#0d1117;padding:2px 6px;border-radius:4px;color:#a5d6ff;font-family:monospace;">getServerSideProps</code>...</p>
+              <div class="code-block">
+<span class="code-cm">// app/blog/[slug]/page.tsx</span><br>
+<span class="code-kw">async function</span> <span class="code-fn">PostPage</span>({ params }: Props) {<br>
+&nbsp;&nbsp;<span class="code-kw">const</span> post = <span class="code-kw">await</span> prisma.post.findUnique({<br>
+&nbsp;&nbsp;&nbsp;&nbsp;where: { slug: params.slug }<br>
+&nbsp;&nbsp;});<br>
+&nbsp;&nbsp;<span class="code-kw">return</span> &lt;<span class="code-fn">Article</span> post={post} /&gt;;<br>
+}
+              </div>
+              <p>通过这种方式，数据在服务端直接获取，客户端只接收已渲染的 HTML，大幅减少了 JavaScript Bundle 体积...</p>
+            </div>
+          </div>
+          <div class="article-toc">
+            <div class="toc-title">目录</div>
+            <div class="toc-item active-toc">什么是 RSC？</div>
+            <div class="toc-item sub">核心概念</div>
+            <div class="toc-item sub">渲染流程</div>
+            <div class="toc-item">数据获取新模式</div>
+            <div class="toc-item sub">async/await</div>
+            <div class="toc-item sub">缓存策略</div>
+            <div class="toc-item">Streaming 渲染</div>
+            <div class="toc-item">最佳实践</div>
+            <div class="toc-item">总结</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN 4: PROJECTS PAGE (Light Mode)
+  ============================================================ -->
+  <div class="screen-wrap">
+    <div class="screen-label">04 / 作品集 — 亮色模式</div>
+    <div class="browser">
+      <div class="browser-bar">
+        <div class="dots">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+        </div>
+        <div class="url-bar">https://myblog.dev/projects</div>
+      </div>
+      <div class="page light" style="color:#111827;">
+        <div class="navbar">
+          <div class="logo" style="color:#3b82f6;">./ljm</div>
+          <div class="nav-links">
+            <span>首页</span>
+            <span>博客</span>
+            <span class="active">作品集</span>
+            <span>收藏夹</span>
+          </div>
+          <div class="nav-right"><div class="theme-btn">☀️</div></div>
+        </div>
+        <div class="projects-hero">
+          <div class="projects-title" style="color:#111827;">我的作品集</div>
+          <div class="projects-sub">这里是我参与构建的项目，覆盖全栈开发、工具脚本与开源贡献</div>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-btn active-filter">全部</div>
+          <div class="filter-btn">Web 应用</div>
+          <div class="filter-btn">开源工具</div>
+          <div class="filter-btn">API / 后端</div>
+          <div class="filter-btn">其他</div>
+        </div>
+        <div class="projects-grid">
+          <div class="project-card">
+            <div class="featured-ribbon">⭐ 精选</div>
+            <div class="project-thumb pt1">🌐</div>
+            <div class="project-body">
+              <div class="project-name" style="color:#111827;">个人博客网站</div>
+              <div class="project-desc">本站本身，Next.js 14 + Tailwind 构建，支持 MDX 与暗色模式</div>
+              <div class="tech-pills">
+                <span class="tech-pill">Next.js</span>
+                <span class="tech-pill">TypeScript</span>
+                <span class="tech-pill">Prisma</span>
+              </div>
+              <div class="project-links">
+                <div class="link-btn">⚡ Demo</div>
+                <div class="link-btn">📦 GitHub</div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-thumb pt2">🤖</div>
+            <div class="project-body">
+              <div class="project-name" style="color:#111827;">AI 代码审查工具</div>
+              <div class="project-desc">基于 Claude API 的自动代码审查 CLI，支持 GitHub Actions 集成</div>
+              <div class="tech-pills">
+                <span class="tech-pill">Node.js</span>
+                <span class="tech-pill">Claude API</span>
+                <span class="tech-pill">CLI</span>
+              </div>
+              <div class="project-links">
+                <div class="link-btn">⚡ Demo</div>
+                <div class="link-btn">📦 GitHub</div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-thumb pt3">📊</div>
+            <div class="project-body">
+              <div class="project-name" style="color:#111827;">数据可视化仪表板</div>
+              <div class="project-desc">React + D3.js 构建的交互式数据展示平台，支持实时数据推送</div>
+              <div class="tech-pills">
+                <span class="tech-pill">React</span>
+                <span class="tech-pill">D3.js</span>
+                <span class="tech-pill">WebSocket</span>
+              </div>
+              <div class="project-links">
+                <div class="link-btn">⚡ Demo</div>
+                <div class="link-btn">📦 GitHub</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN 5: ABOUT PAGE (Dark Mode)
+  ============================================================ -->
+  <div class="screen-wrap">
+    <div class="screen-label">05 / 关于我 — 暗色模式</div>
+    <div class="browser">
+      <div class="browser-bar">
+        <div class="dots">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+        </div>
+        <div class="url-bar">https://myblog.dev/about</div>
+      </div>
+      <div class="page">
+        <div class="navbar">
+          <div class="logo">./ljm</div>
+          <div class="nav-links">
+            <span>首页</span>
+            <span class="active">关于我</span>
+            <span>博客</span>
+            <span>作品集</span>
+          </div>
+          <div class="nav-right"><div class="theme-btn">🌙</div></div>
+        </div>
+        <div class="about-layout">
+          <div class="about-header">
+            <div class="about-avatar">👨‍💻</div>
+            <div class="about-info">
+              <div class="about-name">ljm</div>
+              <div class="about-role">Full-Stack Developer · 技术写作者</div>
+              <div class="about-bio">热爱开源与产品设计，专注于 React 生态与云原生开发。相信技术写作是最好的学习方式——写给未来的自己，也分享给同路人。</div>
+              <div class="social-links">
+                <div class="social-btn">🐙 GitHub</div>
+                <div class="social-btn">🐦 Twitter</div>
+                <div class="social-btn">💼 LinkedIn</div>
+                <div class="social-btn">✉️ Email</div>
+              </div>
+            </div>
+          </div>
+          <div class="skills-section">
+            <div class="section-title" style="padding:0;margin-bottom:16px;">技能栈</div>
+            <div class="skills-grid">
+              <div class="skill-card">
+                <div class="skill-icon">⚛️</div>
+                <div class="skill-name">React / Next.js</div>
+                <div class="skill-bar-bg"><div class="skill-bar" style="width:92%"></div></div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon">🟦</div>
+                <div class="skill-name">TypeScript</div>
+                <div class="skill-bar-bg"><div class="skill-bar" style="width:88%"></div></div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon">🐘</div>
+                <div class="skill-name">PostgreSQL</div>
+                <div class="skill-bar-bg"><div class="skill-bar" style="width:75%"></div></div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon">🐳</div>
+                <div class="skill-name">Docker / CI/CD</div>
+                <div class="skill-bar-bg"><div class="skill-bar" style="width:70%"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="section-title" style="padding:0;margin-bottom:16px;">经历</div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-time">2024 — 至今</div>
+              <div class="tl-title">高级前端工程师 @ XX 科技</div>
+              <div class="tl-sub">负责 B 端 SaaS 产品前端架构设计与落地</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-time">2022 — 2024</div>
+              <div class="tl-title">全栈开发工程师 @ YY 互联网</div>
+              <div class="tl-sub">参与核心业务微服务改造，主导 Node.js 服务开发</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-time">2018 — 2022</div>
+              <div class="tl-title">软件工程学士 @ 某知名高校</div>
+              <div class="tl-sub">计算机科学与技术专业，GPA 3.8/4.0</div>
+            </div>
+          </div>
+        </div>
+        <div class="footer">© 2026 ljm · 用 Next.js &amp; Vercel 构建</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
