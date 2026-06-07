@@ -1,0 +1,28 @@
+---
+title: 你好，世界 —— 这个博客是怎么搭起来的
+summary: 第一篇文章。简单聊聊用 Next.js + MDX 从零搭建这个博客的思路与技术选型。
+publishedAt: "2026-06-07"
+category: 随笔
+tags:
+  - Next.js
+  - MDX
+  - 建站
+draft: false
+---
+
+## 为什么自己搭博客
+
+现成的平台很多，但自己搭一个，内容、样式、数据都在自己手里 —— 这正是这个站点的初衷。
+
+## 技术选型
+
+- **Next.js 14（App Router）** —— SSG 优先，SEO 友好
+- **MDX + Git** —— 文章就是仓库里的 `.mdx` 文件，`git push` 即发布，零后端
+- **Tailwind + shadcn/ui** —— 快速搭出一致的亮/暗双主题
+
+```ts
+// 文章读取与 frontmatter 校验都在 src/lib/posts.ts
+const posts = getAllPosts();
+```
+
+> 后续会接入代码高亮（Shiki）、目录、搜索与评论。这篇先作为内容管线的验证样例。
